@@ -21,24 +21,24 @@ export const showPhone = false;
 export const siteConfig = {
   /** Legal / display name of the business */
   name: 'Kovelun',
-  role: 'Independent software developer',
-  headline: 'Business applications / APIs / integrations / automation',
+  role: 'Independent technology practice',
+  headline: 'Software & cloud solutions / APIs / integrations / automation',
   /** Brand name shown in the header, browser tab and link previews */
   brand: 'Kovelun',
   /** Short line shown under the brand in the header */
-  tagline: 'Independent software development',
-  seoTitle: 'Kovelun — Software Development for Small Businesses',
-  jobTitle: 'Independent Software Developer',
+  tagline: 'Independent technology practice',
+  seoTitle: 'Kovelun — Software & Cloud Solutions for the USA, UK & Europe',
+  jobTitle: 'Independent Technology Practice',
   /** Used for og:image and schema. Logo for link previews. */
   image: '/images/logos/kovelun-logo-2-nodes.png',
   /** Topics used in structured data (schema.org knowsAbout) so search engines understand the expertise. */
   knowsAbout: ['ASP.NET Core', '.NET', 'C#', 'Web API', 'Microservices', 'Docker', 'Kubernetes', 'Google Kubernetes Engine (GKE)', 'Google Cloud Platform', 'AWS', 'CI/CD', 'GitHub Actions', 'GitLab CI', 'DevOps', 'Software Development', 'Cloud Deployment', 'Entity Framework Core', 'SQL Server', 'PostgreSQL', 'MongoDB'],
-  description: 'Independent software development for small businesses: practical web applications, APIs, integrations and automation, backed by .NET, Python and cloud deployment experience. Working directly with clients in the UK, USA and worldwide.',
+  description: 'Kovelun is an independent technology practice helping small and medium-sized businesses build, improve and operate reliable software and cloud solutions. Working with businesses across the USA, UK and Europe.',
   url: 'https://kovelun.com',
   email: '',
   phone: '+00 000 000 0000', // only shown when showPhone = true
   location: 'India',
-  remote: 'Working remotely with clients worldwide',
+  remote: 'Working with businesses across the USA, UK and Europe',
   timezone: 'IST (UTC+5:30)',
   social: {
     github: '',
