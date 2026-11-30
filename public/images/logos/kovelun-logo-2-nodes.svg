@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200">
+  <g stroke="#2563eb" stroke-width="10" stroke-linejoin="round" fill="none">
+    <path d="M60 100 L120 40 L180 100 L120 160 Z"/>
+    <path d="M120 40 L120 160"/>
+  </g>
+  <circle cx="60" cy="100" r="16" fill="#2563eb"/>
+  <circle cx="120" cy="40" r="16" fill="#172554"/>
+  <circle cx="180" cy="100" r="16" fill="#2563eb"/>
+  <circle cx="120" cy="160" r="16" fill="#172554"/>
+  <text x="222" y="128" font-family="DejaVu Sans, Arial, sans-serif" font-size="90" font-weight="bold" fill="#172033">Kovelun</text>
+</svg>

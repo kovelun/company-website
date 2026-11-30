@@ -1,0 +1,132 @@
+---
+import { siteConfig, navigation, showEmail, showPhone } from '../config/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 'article' for blog posts, 'website' for everything else */
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  /** Extra schema.org objects for this page (merged into the JSON-LD graph) */
+  schema?: Record<string, unknown>[];
+}
+const { title = siteConfig.name, description = siteConfig.description, type = 'website', publishedTime, schema = [] } = Astro.props;
+const pageTitle = title === siteConfig.name ? siteConfig.seoTitle : `${title} | ${siteConfig.name}`;
+const siteUrl = Astro.site;
+const canonical = siteUrl ? new URL(Astro.url.pathname, siteUrl) : undefined;
+const imageUrl = siteUrl ? new URL(siteConfig.image, siteUrl).href : siteConfig.image;
+const orgId = siteUrl ? new URL('/#person', siteUrl).href : undefined;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      ...(orgId ? { '@id': orgId } : {}),
+      name: siteConfig.name,
+      jobTitle: siteConfig.jobTitle,
+      description: siteConfig.description,
+      ...(siteUrl ? { url: siteUrl.href } : {}),
+      image: imageUrl,
+      ...(showEmail && siteConfig.email ? { email: `mailto:${siteConfig.email}` } : {}),
+      ...(showPhone ? { telephone: siteConfig.phone } : {}),
+      knowsAbout: siteConfig.knowsAbout,
+      sameAs: [siteConfig.social.github, siteConfig.social.linkedin].filter(Boolean),
+    },
+    ...(siteUrl ? [{ '@type': 'WebSite', '@id': new URL('/#website', siteUrl).href, url: siteUrl.href, name: siteConfig.brand, publisher: orgId ? { '@id': orgId } : undefined, inLanguage: 'en' }] : []),
+    ...schema,
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4f3ed" />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="author" content={siteConfig.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={siteConfig.brand} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={`${siteConfig.name}, ${siteConfig.role}`} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label={`${siteConfig.brand}, home`}>
+          <img class="brand-logo-img" src="/images/logos/kovelun-logo-2-nodes.png" width="1280" height="400" alt={siteConfig.brand} />
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="site-nav" aria-label="Main navigation">
+          {navigation.map((item) => (
+            <a href={item.href} class:list={{ active: Astro.url.pathname === item.href || (item.href === '/blog/' && Astro.url.pathname.startsWith('/blog/')) }}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <span>© {new Date().getFullYear()} {siteConfig.name} · Independent practice</span>
+        <span>{siteConfig.role} · {siteConfig.remote}{showEmail && siteConfig.email && <> · <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></>}</span>
+      </footer>
+    </div>
+    <script>
+      // Mobile hamburger menu: open/close the navigation
+      const header = document.querySelector('.site-header');
+      const toggle = header?.querySelector('.menu-toggle');
+      const setOpen = (open) => {
+        header?.classList.toggle('menu-open', open);
+        toggle?.setAttribute('aria-expanded', String(open));
+        toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      toggle?.addEventListener('click', () => setOpen(!header?.classList.contains('menu-open')));
+      header?.querySelectorAll('nav a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+      window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    </script>
+    <script>
+      // Scroll-reveal: fade/slide sections and cards into view as they enter the viewport
+      const revealEls = document.querySelectorAll(
+        '.section-block, .skill-card, .service-card, .article-card, .audience-grid article, .experience-entry, .work-feature, .cta-band, .closing-cta, .credibility-band div, .about-values li, .console-row, .independent-note'
+      );
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        revealEls.forEach((el) => el.classList.add('reveal'));
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach((el) => observer.observe(el));
+      }
+    </script>
+  </body>
+</html>

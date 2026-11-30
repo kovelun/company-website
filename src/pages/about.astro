@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { siteConfig, skillGroups } from '../config/site';
+---
+<BaseLayout title="About | Independent Software Developer" description="An independent software developer helping small businesses build practical applications, APIs, integrations and automation.">
+  <PageIntro eyebrow="THE PERSON BEHIND KOVELUN" title="A hands-on developer for practical business software." description="I’m an independent software developer working directly with business owners and small teams. Kovelun is my solo practice, not an agency or a staffed delivery team." />
+  <section class="about-editorial">
+    <div class="about-aside"><span>01 / MY BACKGROUND</span><strong>Developer at the core.<br/>Systems-minded by practice.</strong></div>
+    <div class="about-body">
+      <p class="about-lead">My strongest professional experience is backend development with C# and ASP.NET Core. I also take on appropriately scoped application, integration and automation work where I can deliver the complete outcome myself.</p>
+      <p>Across 7+ years, I’ve worked on APIs, business logic, data access and service-based applications. Alongside development, my responsibilities have expanded into cloud and DevOps work — including Docker, Kubernetes, CI/CD and operating services on Google Cloud. For smaller, suitable tasks I can also work with Python for scripts, automation and backend utilities.</p>
+      <p>I’m interested in the full path a software system takes: from a well-structured codebase, through deployment, to the day-to-day realities of production. That perspective helps me make practical decisions without losing sight of maintainability.</p>
+      <div class="independent-note"><span>IMPORTANT — HOW I WORK</span><p><strong>Kovelun is an independent practice run by me.</strong> You communicate with me directly, and I personally carry out the work we agree on. I’m not presenting a team, agency or larger delivery organisation. I’ll be upfront about scope and capacity before taking on an engagement.</p></div>
+      <h2>What you can expect</h2>
+      <ul class="about-values"><li><strong>Direct communication</strong><span>No account layers or hand-offs. You speak with the engineer doing the work.</span></li><li><strong>Practical engineering</strong><span>Understand the existing system first, then make changes that solve the actual problem.</span></li><li><strong>Visible progress</strong><span>Work in your repository, share updates and document decisions that matter.</span></li></ul>
+      <h2>Learning in public</h2>
+      <p>I keep technical notes on .NET, Docker, Kubernetes, cloud infrastructure and software architecture. They document concepts I’m revisiting, testing and applying. You can read them in the <a href="/blog/">articles section</a>.</p>
+    </div>
+  </section>
+  <section class="section-block"><div class="section-heading"><div><p class="eyebrow">TOOLS & TECHNOLOGIES</p><h2>Technology is a means, not the headline.</h2></div><p class="section-lead">I choose tools around the business requirement, the system's needs and the people who will maintain it.</p></div><div class="skills-grid">{skillGroups.map((group) => <div class="skill-card"><h3>{group.title}</h3><div class="tag-list">{group.skills.map((skill) => <span>{skill}</span>)}</div></div>)}</div></section>
+  <CtaBand title="Let’s talk about the engineering problem." text="If the work matches my experience and capacity, we can discuss a clear, practical scope." />
+</BaseLayout>

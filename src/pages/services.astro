@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { workProcess, freelanceMode } from '../config/site';
+if (!freelanceMode) return Astro.redirect('/');
+---
+<BaseLayout title="Software Development Services for Small Businesses | Kovelun" description="Independent software development for small businesses: practical web applications, APIs, integrations, automation and deployment using .NET, Python and cloud tools.">
+  <PageIntro eyebrow="WHAT I CAN BUILD" title="A practical developer for your next software requirement." description="I work directly with small businesses on focused software projects — from a simple internal tool to a business web application, API integration or automation. We agree the scope first, including any design or specialist work that may need another provider." />
+  <section class="section-block"><div class="section-heading"><div><p class="eyebrow">AREAS OF CONTRIBUTION</p><h2>Start with the business need, then choose the technology.</h2></div></div><ServicesGrid detailed /></section>
+  <section class="section-block process-section"><div class="section-heading"><div><p class="eyebrow">THE WORKING MODEL</p><h2>Small steps. Clear expectations.</h2></div></div><ol class="process-grid">{workProcess.map((step, i) => <li><span class="process-number">0{i + 1}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol></section>
+  <section class="scope-note"><p class="eyebrow">A STRAIGHTFORWARD NOTE</p><h2>One developer to work with directly.</h2><p>I handle the agreed development work personally, so you do not need to coordinate separate backend, cloud and delivery contacts for a small, well-defined project. I’ll be clear about what I can deliver myself. If the project needs advanced design, complex frontend work or a larger team, I’ll explain that before we commit.</p></section>
+  <CtaBand title="Not sure what technology you need?" text="That is fine. Explain the business problem and what a better process would look like. We can work out a sensible first version together." />
+</BaseLayout>

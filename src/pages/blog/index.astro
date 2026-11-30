@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CategoryFilter from '../../components/CategoryFilter.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+<BaseLayout title="Articles on Backend, Docker & Kubernetes" description="Practical articles and notes on ASP.NET Core, .NET, Docker, Kubernetes, CI/CD, Google Cloud and DevOps by Kovelun.">
+  <PageIntro
+    eyebrow="The notebook"
+    title="Articles & notes"
+    description="Practical walkthroughs, explanations, and useful references from my engineering practice."
+  />
+  <CategoryFilter />
+  <ArticleList posts={posts} />
+</BaseLayout>

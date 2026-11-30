@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { experience } from '../config/site';
+---
+<BaseLayout title="Selected Engineering Experience | .NET & Cloud" description="Professional engineering contributions across ASP.NET Core backend systems, event-driven processing and Google Cloud microservices.">
+  <section class="page-intro"><p class="eyebrow">SELECTED PROFESSIONAL EXPERIENCE</p><h1>Engineering work from real systems.</h1><p>These examples describe my individual contributions in professional environments. Details are intentionally general where confidentiality matters; they are not presented as projects delivered by a Kovelun agency team.</p></section>
+  <section class="experience-list">{experience.map((item, i) => <article class="experience-entry"><div class="experience-number">0{i + 1}</div><div class="experience-detail"><p class="eyebrow">{item.role}</p><h2>{item.client}</h2><p class="experience-summary">{item.clientNote}</p><ul>{item.highlights.map((highlight) => <li>{highlight}</li>)}</ul></div></article>)}</section>
+  <p class="experience-disclaimer">These are examples of work I have contributed to as an engineer. They should not be read as a claim that Kovelun has delivered the work as an agency or employed a project team.</p>
+</BaseLayout>
