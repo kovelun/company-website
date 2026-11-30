@@ -34,7 +34,7 @@ export const siteConfig = {
   /** Topics used in structured data (schema.org knowsAbout) so search engines understand the expertise. */
   knowsAbout: ['ASP.NET Core', '.NET', 'C#', 'Web API', 'Microservices', 'Docker', 'Kubernetes', 'Google Kubernetes Engine (GKE)', 'Google Cloud Platform', 'AWS', 'CI/CD', 'GitHub Actions', 'GitLab CI', 'DevOps', 'Software Development', 'Cloud Deployment', 'Entity Framework Core', 'SQL Server', 'PostgreSQL', 'MongoDB'],
   description: 'Independent software development for small businesses: practical web applications, APIs, integrations and automation, backed by .NET, Python and cloud deployment experience. Working directly with clients in the UK, USA and worldwide.',
-  url: '', // Set the confirmed production domain before launch.
+  url: 'https://kovelun.com',
   email: '',
   phone: '+00 000 000 0000', // only shown when showPhone = true
   location: 'India',
