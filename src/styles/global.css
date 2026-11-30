@@ -575,3 +575,19 @@ html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink)}a:hove
     animation: none;
   }
 }
+
+/* Page intro entrance animation (About/Services/Projects/Contact/Blog pages) */
+.page-intro .eyebrow,
+.page-intro h1,
+.page-intro > p:not(.eyebrow) {
+  animation: heroFadeUp .6s ease both;
+}
+.page-intro .eyebrow { animation-delay: 0s; }
+.page-intro h1 { animation-delay: .1s; }
+.page-intro > p:not(.eyebrow) { animation-delay: .2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-intro .eyebrow, .page-intro h1, .page-intro > p:not(.eyebrow) {
+    animation: none;
+  }
+}
