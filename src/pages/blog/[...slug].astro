@@ -25,8 +25,8 @@ const { newer, older } = await getAdjacentPosts(post);
     description,
     datePublished: pubDate.toISOString(),
     dateModified: (updatedDate ?? pubDate).toISOString(),
-    publisher: { '@id': new URL('/#organization', Astro.site).href },
-    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+    ...(Astro.site ? { publisher: { '@id': new URL('/#person', Astro.site).href } } : {}),
+    ...(Astro.site ? { mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href } : {}),
     keywords: tags.join(', '),
   }]}
 >
