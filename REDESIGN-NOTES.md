@@ -1,7 +1,7 @@
 # Kovelun website refresh
 
 ## Positioning
-Kovelun is presented as an independent software engineering practice. The site does not claim to be an agency or a staffed team. The About page explicitly explains the solo working model.
+Kovelun is presented as an independent software engineering studio. The site does not claim to be an agency or a staffed team. The About page explicitly explains the solo working model.
 
 ## Audience
 - Founders and early product teams building a backend with .NET

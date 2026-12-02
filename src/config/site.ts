@@ -21,19 +21,19 @@ export const showPhone = false;
 export const siteConfig = {
   /** Legal / display name of the business */
   name: 'Kovelun',
-  role: 'Independent technology practice',
+  role: 'Independent technology studio',
   headline: 'Software & cloud solutions / APIs / integrations / automation',
   /** Brand name shown in the header, browser tab and link previews */
   brand: 'Kovelun',
   /** Short line shown under the brand in the header */
-  tagline: 'Independent technology practice',
+  tagline: 'Independent technology studio',
   seoTitle: 'Kovelun — Software & Cloud Solutions for the USA, UK & Europe',
-  jobTitle: 'Independent Technology Practice',
+  jobTitle: 'Independent Technology studio',
   /** Used for og:image and schema. Logo for link previews. */
   image: '/images/logos/kovelun-logo-2-nodes.png',
   /** Topics used in structured data (schema.org knowsAbout) so search engines understand the expertise. */
   knowsAbout: ['ASP.NET Core', '.NET', 'C#', 'Web API', 'Microservices', 'Docker', 'Kubernetes', 'Google Kubernetes Engine (GKE)', 'Google Cloud Platform', 'AWS', 'CI/CD', 'GitHub Actions', 'GitLab CI', 'DevOps', 'Software Development', 'Cloud Deployment', 'Entity Framework Core', 'SQL Server', 'PostgreSQL', 'MongoDB'],
-  description: 'Kovelun is an independent technology practice helping small and medium-sized businesses build, improve and operate reliable software and cloud solutions. Working with businesses across the USA, UK and Europe.',
+  description: 'Kovelun is an independent technology studio helping small and medium-sized businesses build, improve and operate reliable software and cloud solutions. Working with businesses across the USA, UK and Europe.',
   url: 'https://kovelun.com',
   email: '',
   phone: '+00 000 000 0000', // only shown when showPhone = true
